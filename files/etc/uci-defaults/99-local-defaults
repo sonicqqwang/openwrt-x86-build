@@ -3,7 +3,23 @@
 uci set system.@system[0].hostname='OpenWrt'
 uci set system.@system[0].timezone='CST-8'
 uci set system.@system[0].zonename='Asia/Shanghai'
+uci -q get system.ntp >/dev/null || uci set system.ntp=timeserver
+uci -q delete system.ntp.server
+for ntp in ntp.aliyun.com time1.cloud.tencent.com time.ustc.edu.cn cn.pool.ntp.org; do
+	uci add_list system.ntp.server="$ntp"
+done
 uci commit system
+
+# DHCP pool as on the old router: .50 - .199, 12h leases.
+uci set dhcp.lan.start='50'
+uci set dhcp.lan.limit='150'
+uci set dhcp.lan.leasetime='12h'
+if ! uci -q get dhcp.soniciphone >/dev/null; then
+	uci set dhcp.soniciphone=domain
+	uci set dhcp.soniciphone.name='soniciphone'
+	uci set dhcp.soniciphone.ip='192.168.10.130'
+fi
+uci commit dhcp
 
 # Keep management services on the LAN.
 uci -q set dropbear.@dropbear[0].Interface='lan'

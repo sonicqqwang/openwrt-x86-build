@@ -9,6 +9,8 @@
 - VSSR 不再强行保留；旧 VSSR 的配置不能直接当作 SSR Plus 配置恢复。
 - LuCI 中文界面、网页终端、流量统计、常见 Intel/Realtek 网卡和 USB 存储支持。
 - 另含 KMS（vlmcsd）、netdata、vnStat2、ARP 绑定、微信推送（wechatpush，Server酱后续版）。
+- 与旧系统一致：DHCP 从 .50 起、ULA 前缀、国内 NTP、静态 ARP（.71）、dnsmasq 屏蔽小红书。
+- 端口转发与本地域名解析不放公开仓库，首次启动后由本地脚本补上。
 - HP 打印机固定为 192.168.10.112（DHCP 静态分配），hp-keepalive 每 2 秒 ping 一次防止休眠，procd 守护、开机自启。
 - 不包含多拨、ZeroTier，也不预置节点、订阅、密码或个人路由器备份。
 - 源码及插件提交固定在 `sources.env`；更新时应统一检查兼容性。
@@ -34,7 +36,7 @@ GitHub 网页上传 ZIP 不会解压，不能只上传 ZIP；Mac Finder 中可�
 | LAN 管理地址 | 192.168.10.1/24 |
 | LAN 桥 | eth1、eth2、eth3（4 口机器）；STP 开启 |
 | WAN | eth0，DHCP 自动获取地址 |
-| WAN6 | 与 WAN 共用端口，通过 DHCPv6 获取配置；需实测 |
+| WAN6 | 关闭（`auto 0`），与旧系统一致：不使用公网 IPv6 |
 | 磁盘分区 | 128 MiB 启动分区 + 2048 MiB 根分区，不自动扩满 U 盘 |
 
 首次试机应与现有家庭 LAN 隔离，用电脑直连新系统的 LAN 口，避免两个 192.168.10.1 冲突。

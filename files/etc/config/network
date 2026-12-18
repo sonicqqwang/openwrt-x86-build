@@ -4,6 +4,10 @@ config interface 'loopback'
 	option ipaddr '127.0.0.1'
 	option netmask '255.0.0.0'
 
+config globals 'globals'
+	option ula_prefix 'fdd1:72d7:3ace::/48'
+	option packet_steering '1'
+
 config device 'lan_bridge'
 	option name 'br-lan'
 	option type 'bridge'
@@ -23,6 +27,8 @@ config interface 'wan'
 	option device 'eth0'
 	option proto 'dhcp'
 
+# Old router had no public IPv6; keep it that way (do not bring wan6 up).
 config interface 'wan6'
 	option device '@wan'
 	option proto 'dhcpv6'
+	option auto '0'
