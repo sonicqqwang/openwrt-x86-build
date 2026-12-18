@@ -21,6 +21,12 @@ if ! uci -q get dhcp.soniciphone >/dev/null; then
 fi
 uci commit dhcp
 
+# Argon as the LuCI theme (Design may also be present from upstream defaults).
+if [ -d /www/luci-static/argon ]; then
+	uci set luci.main.mediaurlbase='/luci-static/argon'
+	uci commit luci
+fi
+
 # Keep management services on the LAN.
 uci -q set dropbear.@dropbear[0].Interface='lan'
 uci -q set dropbear.@dropbear[0].Port='36000'

@@ -34,7 +34,10 @@ required=(TARGET_x86_64 TARGET_x86_64_DEVICE_generic TARGET_ROOTFS_SQUASHFS
   PACKAGE_xray-core PACKAGE_mihomo PACKAGE_shadowsocksr-libev-ssr-redir
   PACKAGE_kmod-igb PACKAGE_kmod-e1000e SIGNATURE_CHECK DOWNLOAD_CHECK_CERTIFICATE
   PACKAGE_luci-app-vlmcsd PACKAGE_luci-app-netdata PACKAGE_luci-app-vnstat2
-  PACKAGE_luci-app-arpbind PACKAGE_luci-app-wechatpush)
+  PACKAGE_luci-app-arpbind PACKAGE_luci-app-wechatpush
+  PACKAGE_luci-theme-argon PACKAGE_luci-app-argon-config
+  PACKAGE_luci-app-tailscale-community PACKAGE_tailscale
+  PACKAGE_luci-app-sqm PACKAGE_sqm-scripts)
 for symbol in "${required[@]}"; do
   grep -qx "CONFIG_${symbol}=y" .config || {
     echo "Required feature was not resolved: CONFIG_${symbol}" >&2
