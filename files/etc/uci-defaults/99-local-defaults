@@ -7,7 +7,18 @@ uci commit system
 
 # Keep management services on the LAN.
 uci -q set dropbear.@dropbear[0].Interface='lan'
+uci -q set dropbear.@dropbear[0].Port='36000'
+# Key-only SSH: the image ships no root password.
+uci -q set dropbear.@dropbear[0].PasswordAuth='off'
+uci -q set dropbear.@dropbear[0].RootPasswordAuth='off'
 uci commit dropbear
+chmod 0700 /etc/dropbear
+chmod 0600 /etc/dropbear/authorized_keys
+
+# Device keepalive scripts migrated from the old router.
+chmod 0755 /root/hp-keepalive.sh /etc/init.d/hp-keepalive /etc/init.d/keep-printer-alive
+/etc/init.d/hp-keepalive enable
+/etc/init.d/keep-printer-alive enable
 
 # A custom build has no corresponding official kernel/package repository.
 # Retain the generated list as a reference, but do not advertise it as usable.

@@ -8,6 +8,8 @@
 - SSR Plus + Xray + Mihomo + SSR 客户端，采用 firewall4 / nftables。
 - VSSR 不再强行保留；旧 VSSR 的配置不能直接当作 SSR Plus 配置恢复。
 - LuCI 中文界面、网页终端、流量统计、常见 Intel/Realtek 网卡和 USB 存储支持。
+- 另含 KMS（vlmcsd）、netdata、vnStat2、ARP 绑定、微信推送（wechatpush，Server酱后续版）。
+- 内置两个设备保活脚本（hp-keepalive、keep-printer-alive）。
 - 不包含多拨、ZeroTier，也不预置节点、订阅、密码或个人路由器备份。
 - 源码及插件提交固定在 `sources.env`；更新时应统一检查兼容性。
 
@@ -20,7 +22,7 @@ GitHub 网页上传 ZIP 不会解压，不能只上传 ZIP；Mac Finder 中可�
 使用公开仓库的标准 ubuntu-24.04 运行器，不使用收费的大型运行器。
 工作流只在公开仓库执行，私有仓库会跳过，避免误用私有仓库的计费额度。
 首次构建可能耗时数小时，也可能因上游依赖、空间或时限失败。失败时下载 `build-diagnostics-*` 查看日志。
-完成后下载 `firmware-x86_64-uefi-*`，其中包括固件、SHA256、包清单、源码版本和完整配置。
+完成后下载 `firmware-x86_64-uefi-*`（保留 30 天），其中包括固件、SHA256、包清单、源码版本和完整配置。
 工作流不创建 Release，也不会连接或刷写家里的路由器。
 
 ## 网络与首次试机
@@ -30,14 +32,13 @@ GitHub 网页上传 ZIP 不会解压，不能只上传 ZIP；Mac Finder 中可�
 | 项目 | 设置 |
 | --- | --- |
 | LAN 管理地址 | 192.168.10.1/24 |
-| LAN 桥 | eth2、eth3、eth4、eth5；STP 开启 |
+| LAN 桥 | eth1、eth2、eth3（4 口机器）；STP 开启 |
 | WAN | eth0，DHCP 自动获取地址 |
 | WAN6 | 与 WAN 共用端口，通过 DHCPv6 获取配置；需实测 |
-| eth1 | 暂不分配，旧系统独立 WAN6 用途尚未确认 |
 | 磁盘分区 | 128 MiB 启动分区 + 2048 MiB 根分区，不自动扩满 U 盘 |
 
 首次试机应与现有家庭 LAN 隔离，用电脑直连新系统的 LAN 口，避免两个 192.168.10.1 冲突。
-本构建没有设置 root 密码；在隔离网络首次进入 LuCI 后立即设置密码，再接入家庭网络。
+本构建没有设置 root 密码。SSH 端口 36000，只接受 `files/etc/dropbear/authorized_keys` 中的公钥，密码登录关闭；首次启动后立即通过 SSH 设置 root 密码（LuCI 在设置前可空密码登录）。
 SSR Plus 初始没有订阅或节点，需要单独导入并验证 DNS、分流和代理访问。
 不应将旧系统整份备份直接覆盖到新系统；先迁移必要设置。
 

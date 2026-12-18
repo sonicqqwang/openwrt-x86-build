@@ -153,7 +153,7 @@ jobs:
           name: firmware-x86_64-uefi-${{ github.run_number }}
           path: output/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
           compression-level: 0
 
       - name: Collect diagnostics
