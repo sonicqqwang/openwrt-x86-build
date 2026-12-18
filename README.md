@@ -9,7 +9,7 @@
 - VSSR 不再强行保留；旧 VSSR 的配置不能直接当作 SSR Plus 配置恢复。
 - LuCI 中文界面、网页终端、流量统计、常见 Intel/Realtek 网卡和 USB 存储支持。
 - 另含 KMS（vlmcsd）、netdata、vnStat2、ARP 绑定、微信推送（wechatpush，Server酱后续版）。
-- 内置两个设备保活脚本（hp-keepalive、keep-printer-alive）。
+- HP 打印机固定为 192.168.10.112（DHCP 静态分配），hp-keepalive 每 2 秒 ping 一次防止休眠，procd 守护、开机自启。
 - 不包含多拨、ZeroTier，也不预置节点、订阅、密码或个人路由器备份。
 - 源码及插件提交固定在 `sources.env`；更新时应统一检查兼容性。
 

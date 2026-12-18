@@ -15,10 +15,17 @@ uci commit dropbear
 chmod 0700 /etc/dropbear
 chmod 0600 /etc/dropbear/authorized_keys
 
-# Device keepalive scripts migrated from the old router.
-chmod 0755 /root/hp-keepalive.sh /etc/init.d/hp-keepalive /etc/init.d/keep-printer-alive
+# HP printer: fixed address, kept awake so remote printing works after sleep.
+if ! uci -q get dhcp.hp_printer >/dev/null; then
+	uci set dhcp.hp_printer=host
+	uci set dhcp.hp_printer.name='HP-Printer'
+	uci set dhcp.hp_printer.mac='48:ea:62:d5:8a:1e'
+	uci set dhcp.hp_printer.ip='192.168.10.112'
+	uci set dhcp.hp_printer.leasetime='infinite'
+	uci commit dhcp
+fi
+chmod 0755 /root/hp-keepalive.sh /etc/init.d/hp-keepalive
 /etc/init.d/hp-keepalive enable
-/etc/init.d/keep-printer-alive enable
 
 # A custom build has no corresponding official kernel/package repository.
 # Retain the generated list as a reference, but do not advertise it as usable.
